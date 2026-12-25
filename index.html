@@ -66,6 +66,28 @@ body[data-theme="dark"] .heroBalance{background:linear-gradient(135deg,#123b31,#
 body[data-theme="light"] .categoryOption{background:linear-gradient(145deg,#fff,#f2f7fb);color:#17263b;border-color:#dce6ee}
 body[data-theme="light"] .categoryOption.selected{background:linear-gradient(145deg,#e3fff0,#f3fff8);border-color:#21b878}
 body[data-theme="light"] .categoryPreview{background:#f3f8fb;border-color:#e0e9ef}
+
+/* Smooth, subtle app interactions */
+@keyframes pageEnter{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes sheetEnter{from{opacity:.55;transform:translateY(38px)}to{opacity:1;transform:translateY(0)}}
+@keyframes overlayEnter{from{opacity:0}to{opacity:1}}
+@keyframes softPop{0%{transform:scale(.94)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+.page.active{animation:pageEnter .28s cubic-bezier(.2,.75,.25,1) both}
+.overlay.show{animation:overlayEnter .18s ease-out both}
+.overlay.show .sheet{animation:sheetEnter .28s cubic-bezier(.2,.8,.2,1) both}
+nav button{transition:color .2s ease,transform .2s ease,opacity .2s ease}
+nav button.active{transform:translateY(-2px)}
+nav button.active b{animation:softPop .28s ease both}
+nav .addnav b{transition:transform .2s ease,box-shadow .2s ease}
+nav .addnav:active b{transform:scale(.88) rotate(45deg);box-shadow:0 0 0 8px #71ddff22}
+button,.categoryOption,.quickCard,.statTile,.categoryTile,.glass{transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease}
+button:active{transform:scale(.97)}
+.categoryOption.selected{animation:softPop .22s ease both}
+.categoryTile:active,.quickCard:active,.statTile:active{transform:scale(.975)}
+.primary:active{filter:brightness(1.08);box-shadow:0 3px 12px #49c5e955}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #71ddff20}
+.chip{transition:background .2s ease,color .2s ease,transform .18s ease}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style></head><body>
 <header><div><h1>Мой бюджет</h1><div class="sub" id="monthLabel"></div></div><div class="inlineActions"><button class="secondaryBtn tiny" id="themeToggle" onclick="toggleTheme()">☀️ Светлая</button><button class="link" onclick="showPage('settings')">⚙ Настройки</button></div></header>
 <main>
